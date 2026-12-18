@@ -1,0 +1,402 @@
+[
+  {
+    "id": "TC01",
+    "module": "Launch",
+    "case": "App launches and home screen loads",
+    "expected": "Splash completes, home screen with greeting and Search Books is shown",
+    "status": "PASS",
+    "actual": "App launches; home screen with greeting, Search Books and Popular Books rail loads (cold start can take ~20-60 s on this network).",
+    "severity": "Critical",
+    "notes": "Section rails load slowly when DNS is slow; splash \"Please wait...\" can stay up for a while."
+  },
+  {
+    "id": "TC02",
+    "module": "Home",
+    "case": "Popular Books rail is present with View All",
+    "expected": "Section title 'Popular Books' with count and a View All action",
+    "status": "PASS",
+    "actual": "Rail title \"Popular Books (100)\" with a View All action is shown.",
+    "severity": "High",
+    "notes": ""
+  },
+  {
+    "id": "TC03",
+    "module": "Navigation",
+    "case": "Bottom navigation switches tabs",
+    "expected": "Home, Meri Pustake, Snapshots, Rewards, Profile all open without crash",
+    "status": "PARTIAL",
+    "actual": "Home and Profile tabs opened correctly; Meri Pustake, Snapshots and Rewards were not exercised.",
+    "severity": "High",
+    "notes": "Only two tabs verified."
+  },
+  {
+    "id": "TC04",
+    "module": "Profile",
+    "case": "Profile shows age group, language(s), genre(s)",
+    "expected": "Profile screen lists the user's age group, languages and genres",
+    "status": "PASS",
+    "actual": "Profile shows Age Group: 8 to 11 Years, selected languages (English, Assamese, Bodo, Dogri, Gujarati, Kannada) and selected genres (Fiction, Non-Fiction, Historical, Adventure and Mystery, Picturebooks and Stories, Humour).",
+    "severity": "High",
+    "notes": ""
+  },
+  {
+    "id": "TC05",
+    "module": "Section visibility",
+    "case": "Young Adults sees Popular, Language, Newly Added, Genre, Age Group, Authors, Publisher, Learn New Language, Kavitaye, Exam Warriors",
+    "expected": "All ten sections are visible on home",
+    "status": "FAIL",
+    "actual": "Home shows Popular Books, Books by Language, Newly Added, Books by Genre, Books by Age Group, Books by Authors, Books by Publisher, Learn New Language, ReadSmart and Rhymes Corner. Kavitaye section is not present at all.",
+    "severity": "Critical",
+    "notes": "Kavitaye missing for the 8-11 profile; requirement says visible to all age groups."
+  },
+  {
+    "id": "TC06",
+    "module": "Section visibility",
+    "case": "ReadSmart visible for 3-8 / 8-11 (profile 8-11)",
+    "expected": "ReadSmart section is visible",
+    "status": "PASS",
+    "actual": "ReadSmart - Animated Books & Quiz (24) is visible for the 8-11 profile.",
+    "severity": "High",
+    "notes": "Filter sheet not checked (listing not opened)."
+  },
+  {
+    "id": "TC07",
+    "module": "Section visibility",
+    "case": "Rhymes Corner visible for 3-8 / 8-11 (profile 8-11)",
+    "expected": "Rhymes Corner section is visible",
+    "status": "PASS",
+    "actual": "Rhymes Corner (42) is visible for the 8-11 profile.",
+    "severity": "High",
+    "notes": "View All could not be opened in this run."
+  },
+  {
+    "id": "TC08",
+    "module": "Popular Books",
+    "case": "View All opens the full listing",
+    "expected": "Listing of Popular Books opens with book cards",
+    "status": "PASS",
+    "actual": "View All opens the Popular Books listing and books are displayed (Money for Nothing, Handel, Chhota Bheem, ...).",
+    "severity": "Critical",
+    "notes": "An empty filter state (no language selected) first returned an empty grid; Reset All restored results."
+  },
+  {
+    "id": "TC09",
+    "module": "Popular Books",
+    "case": "Filter sheet categories and defaults",
+    "expected": "Age Group, Languages, Genres, Book Type present; profile age+language preselected; Book Type defaults eBooks+Audiobooks",
+    "status": "FAIL",
+    "actual": "Sheet categories: Age Group, Languages, Genres, Audio books. Preselected: Age = 8 to 11 Years, Languages = English only (profile has 6), Genres = Fiction. No Book Type with eBooks/Audiobooks/Animations.",
+    "severity": "Critical",
+    "notes": "Genre should not be preselected; only 1 of 6 profile languages applied; Book Type missing."
+  },
+  {
+    "id": "TC10",
+    "module": "Popular Books",
+    "case": "Books match applied age + language filter",
+    "expected": "Every opened book matches the selected age group and language",
+    "status": "PASS",
+    "actual": "Sampled books (Literature for Children, Back At School With The Tucker Twins) were 8 to 11 Years / English / Fiction, matching the applied filter.",
+    "severity": "Critical",
+    "notes": ""
+  },
+  {
+    "id": "TC11",
+    "module": "Newly Added",
+    "case": "View All opens listing and filter sheet defaults",
+    "expected": "Age Group, Languages, Genres, Book Type; profile age+language preselected",
+    "status": "FAIL",
+    "actual": "Newly Added View All sheet has Age Group, Languages, Genres, Audio books; preselects 8-11, English and Fiction. No Book Type.",
+    "severity": "High",
+    "notes": "Genre preselected; Book Type missing."
+  },
+  {
+    "id": "TC12",
+    "module": "Newly Added",
+    "case": "Books are in strict addition order, not randomised",
+    "expected": "List is chronological by addition date",
+    "status": "NOT EXECUTED",
+    "actual": "Order of the Newly Added listing was not compared against addition dates.",
+    "severity": "Medium",
+    "notes": ""
+  },
+  {
+    "id": "TC13",
+    "module": "Books by Language",
+    "case": "Lists every language, counts filtered by age only",
+    "expected": "All app languages listed; counts apply only the age-group filter",
+    "status": "PARTIAL",
+    "actual": "Books by Language lists 21 languages (including languages not in the profile). Per-language counts were not compared against the age filter.",
+    "severity": "High",
+    "notes": "Listing opened; counts not validated."
+  },
+  {
+    "id": "TC14",
+    "module": "Books by Language",
+    "case": "Opening a language shows its filter sheet",
+    "expected": "Age Group, Genres, Book Type (no Languages); only Book Type preselected",
+    "status": "FAIL",
+    "actual": "Opening a language shows Age Group, Genres and Audio books (no Languages, correct) but preselects 8-11 and Fiction, and has no Book Type.",
+    "severity": "High",
+    "notes": "Defaults present although only Book Type should be selected."
+  },
+  {
+    "id": "TC15",
+    "module": "Books by Genre",
+    "case": "Genre counts respect language + age",
+    "expected": "Tiles/books reflect the user's language and age group",
+    "status": "PARTIAL",
+    "actual": "Books by Genre lists the 16 genres and a genre listing opens.",
+    "severity": "High",
+    "notes": "Counts vs language/age not verified."
+  },
+  {
+    "id": "TC16",
+    "module": "Books by Genre",
+    "case": "Opening a genre shows its filter sheet",
+    "expected": "Age Group, Languages, Book Type (no Genres); only Book Type preselected",
+    "status": "FAIL",
+    "severity": "High",
+    "actual": "Opening a genre shows Age Group, Languages and Audio books (no Genres, correct) but preselects 8-11 and English; no Book Type.",
+    "notes": "Defaults should be Book Type only."
+  },
+  {
+    "id": "TC17",
+    "module": "Books by Age Group",
+    "case": "Lists all age groups using only the language filter",
+    "expected": "Every age group tile shown; no age-based filtering",
+    "status": "PARTIAL",
+    "actual": "Books by Age Group lists all four age groups (3-8, 8-11, 11-14, Young Adults). The listing filter also applies Genre = Fiction, not only language.",
+    "severity": "High",
+    "notes": ""
+  },
+  {
+    "id": "TC18",
+    "module": "Books by Age Group",
+    "case": "Opening an age group shows its filter sheet",
+    "expected": "Languages, Genres, Book Type (no Age Group); only Book Type preselected",
+    "status": "FAIL",
+    "actual": "Opening an age group shows Languages, Genres, Audio books (no Age Group, correct) but preselects English and Fiction; no Book Type.",
+    "severity": "High",
+    "notes": ""
+  },
+  {
+    "id": "TC19",
+    "module": "Books by Authors",
+    "case": "Author listing keeps full sheet with profile defaults",
+    "expected": "Age Group, Languages, Genres, Book Type; profile age+language preselected",
+    "status": "FAIL",
+    "actual": "Opening an author opens an author listing with \"Search Author Books\" and no Filter control at all.",
+    "severity": "High",
+    "notes": "Requirement: full filter sheet with profile defaults."
+  },
+  {
+    "id": "TC20",
+    "module": "Books by Publisher",
+    "case": "Publisher listing keeps full sheet with profile defaults",
+    "expected": "Age Group, Languages, Genres, Book Type; profile age+language preselected",
+    "status": "FAIL",
+    "actual": "Opening a publisher opens a publisher listing with \"Search Publisher Books\" and no Filter control.",
+    "severity": "High",
+    "notes": "Requirement: full filter sheet with profile defaults."
+  },
+  {
+    "id": "TC21",
+    "module": "Kavitaye",
+    "case": "View All filter sheet is Language only",
+    "expected": "Only Languages category; no defaults; lists only languages present in Kavitaye",
+    "status": "FAIL",
+    "actual": "Kavitaye section is missing from home, so no View All or filter sheet exists.",
+    "severity": "Critical",
+    "notes": "Requirement: visible to all age groups with a Language-only filter."
+  },
+  {
+    "id": "TC22",
+    "module": "Kavitaye",
+    "case": "Section shows at least 10 items and no age filtering",
+    "expected": "10+ poems visible, any age group",
+    "status": "BLOCKED",
+    "actual": "Could not check item count; section does not exist.",
+    "severity": "High",
+    "notes": "Blocked by TC21."
+  },
+  {
+    "id": "TC23",
+    "module": "Exam Warriors",
+    "case": "View All filter sheet is Language + Book Type",
+    "expected": "No Age Group or Genres; profile language preselected; Book Type defaults eBooks+Audiobooks",
+    "status": "NOT EXECUTED",
+    "actual": "Exam Warriors is hidden for the 8-11 profile, which matches the visibility rule.",
+    "severity": "Critical",
+    "notes": "Needs a 11-14 or Young Adults profile."
+  },
+  {
+    "id": "TC24",
+    "module": "Exam Warriors",
+    "case": "Only 11+ books, genre Self-Help, language respected",
+    "expected": "Every book is 11-14/Young Adults, Self-Help, user's language",
+    "status": "NOT EXECUTED",
+    "actual": "Not testable on the 8-11 profile.",
+    "severity": "High",
+    "notes": ""
+  },
+  {
+    "id": "TC25",
+    "module": "Exam Warriors",
+    "case": "Exam Warriors book not in Newly Added Books",
+    "expected": "No Exam Warriors title appears in Newly Added listing",
+    "status": "NOT EXECUTED",
+    "actual": "Exam Warriors title appeared in Popular Books as a book card; cross-check against Newly Added not performed.",
+    "severity": "Medium",
+    "notes": ""
+  },
+  {
+    "id": "TC26",
+    "module": "Learn New Language",
+    "case": "No filter control at all",
+    "expected": "No filter icon; tapping View All opens listing with no filter sheet",
+    "status": "PASS",
+    "actual": "Learn New Language View All has no Filter icon and no filter sheet.",
+    "severity": "Critical",
+    "notes": ""
+  },
+  {
+    "id": "TC27",
+    "module": "Learn New Language",
+    "case": "No age or language filtering",
+    "expected": "Books of any language/age are listed",
+    "status": "PASS",
+    "severity": "High",
+    "actual": "Learn New Language lists primers in many languages (Gujarati, Phom, Wancho, Sanskrit, ...) with no age/language filtering.",
+    "notes": ""
+  },
+  {
+    "id": "TC28",
+    "module": "ReadSmart",
+    "case": "Visible for 3-8/8-11 and no age filtering inside",
+    "expected": "Section visible for child profiles; only language filter inside",
+    "status": "PARTIAL",
+    "actual": "ReadSmart is visible for 8-11 as required; its filter sheet was not inspected.",
+    "severity": "High",
+    "notes": ""
+  },
+  {
+    "id": "TC29",
+    "module": "Rhymes Corner",
+    "case": "Visible for 3-8/8-11 and no age filtering inside",
+    "expected": "Section visible for child profiles; only language filter inside",
+    "status": "PARTIAL",
+    "actual": "Rhymes Corner is visible for 8-11 (42 items); View All did not open during this run.",
+    "severity": "High",
+    "notes": ""
+  },
+  {
+    "id": "TC30",
+    "module": "Global Search",
+    "case": "Search requires at least 3 characters",
+    "expected": "2 characters do not trigger results; 3+ do",
+    "status": "FAIL",
+    "actual": "Typing 2 characters (\"zz\") returned matching books (Lizzy in a Tizzy, Merry's Book of Puzzles). Typing the 3rd character returned \"No Data Available\". Search fires before 3 characters.",
+    "severity": "High",
+    "notes": "Hint says 3 characters minimum."
+  },
+  {
+    "id": "TC31",
+    "module": "Global Search",
+    "case": "Search ignores profile language and age",
+    "expected": "Results contain books in other languages/age groups",
+    "status": "PASS",
+    "actual": "Search results included Urdu, Tamil and Hindi books despite an English/8-11 profile.",
+    "severity": "High",
+    "notes": ""
+  },
+  {
+    "id": "TC32",
+    "module": "Global Search",
+    "case": "Search results expose filter sheet with nothing preselected",
+    "expected": "Age Group, Languages, Genres, Book Type; only Book Type defaults",
+    "status": "FAIL",
+    "actual": "Search results have a Filter icon with Age Group, Languages, Genres and Audio books; counts show one selection each (profile defaults). No Book Type.",
+    "severity": "Medium",
+    "notes": "Requirement: nothing preselected except Book Type."
+  },
+  {
+    "id": "TC33",
+    "module": "Book Type",
+    "case": "Book Type offers eBooks, Audiobooks, Animations",
+    "expected": "All three options present; eBooks + Audiobooks preselected",
+    "status": "FAIL",
+    "actual": "Only an \"Audio books\" category with a single \"Audio Books\" option exists. eBooks and Animations are absent; no default of eBooks + Audiobooks.",
+    "severity": "Critical",
+    "notes": ""
+  },
+  {
+    "id": "TC34",
+    "module": "Book Type",
+    "case": "Animations only appear when selected",
+    "expected": "Default listings exclude animations; selecting Animations includes them",
+    "status": "BLOCKED",
+    "actual": "Animations option does not exist, so behaviour cannot be tested.",
+    "severity": "High",
+    "notes": "Blocked by TC33."
+  },
+  {
+    "id": "TC35",
+    "module": "Data",
+    "case": "Every section shows at least 10 books where available",
+    "expected": "Each section/listing has 10+ books",
+    "status": "PASS",
+    "severity": "High",
+    "actual": "Section counts: Popular 100, Newly Added 330, Genre 16, Authors 191, Publisher 40, Learn New Language 119, ReadSmart 24, Rhymes 42, Languages 21.",
+    "notes": "Kavitaye/Exam Warriors not measurable."
+  },
+  {
+    "id": "TC36",
+    "module": "Data",
+    "case": "Popular Books pool is 100 and randomised",
+    "expected": "Section reports 100 books; order not identical across visits",
+    "status": "PARTIAL",
+    "severity": "Medium",
+    "actual": "Popular Books reports 100 books; randomisation was not measured across sessions.",
+    "notes": ""
+  },
+  {
+    "id": "TC37",
+    "module": "Wish a Book",
+    "case": "Wish a Book flow opens",
+    "expected": "Form/screen opens without crash",
+    "status": "PASS",
+    "severity": "Medium",
+    "actual": "Wish a Book opens a form with Book Title, Language, Author, Publisher and Genres fields.",
+    "notes": ""
+  },
+  {
+    "id": "TC38",
+    "module": "Reading",
+    "case": "Book opens from listing",
+    "expected": "Book detail/reader opens, back returns to listing",
+    "status": "PASS",
+    "severity": "High",
+    "actual": "Book detail opens with cover, author, publisher, summary, pages, year, Age Group, Language, Genre and Download Now; back returns to the listing.",
+    "notes": ""
+  },
+  {
+    "id": "TC39",
+    "module": "Filters",
+    "case": "Apply and reset filters",
+    "expected": "Apply filters the listing; reset restores defaults",
+    "status": "PASS",
+    "severity": "High",
+    "actual": "Apply filters the listing; Reset All clears selections and reloads the full listing.",
+    "notes": "Reset All also clears the profile defaults and they do not come back until the sheet is reopened after an app restart."
+  },
+  {
+    "id": "TC40",
+    "module": "Profile",
+    "case": "Changing age group updates section filter defaults",
+    "expected": "After changing age, section sheets preselect the new age",
+    "status": "NOT EXECUTED",
+    "severity": "Medium",
+    "actual": "Profile age was not changed during this run.",
+    "notes": ""
+  }
+]

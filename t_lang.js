@@ -1,0 +1,25 @@
+const a = require('./lib/adb')
+const f = require('./lib/flow')
+f.goHome()
+if (!f.viewAllOf('Books by Language')) throw new Error('no View All')
+const n0 = a.waitForText('Navigate up', 30000)
+a.wait(4000)
+let n = a.dump()
+console.log('LISTING:', a.texts(n).slice(0, 30).join(' | '))
+const tile = n.find(x => ['Assamese', 'Bengali', 'English', 'Hindi'].includes(x.text) && x.box)
+console.log('OPEN:', tile && tile.text)
+a.tap(tile)
+a.wait(5000)
+n = a.dump()
+console.log('BOOKS:', a.texts(n).slice(0, 12).join(' | '))
+let s = f.openFilter()
+if (!s) { console.log('NO FILTER ICON'); process.exit(0) }
+const sum = f.sheetSummary(s)
+console.log('CATS:', sum.cats.join(', '), '| COUNTS:', sum.counts.join(','))
+a.back(); a.wait(1500)
+for (const cat of sum.cats) {
+  const sh = f.openFilter()
+  if (!sh) { console.log('sheet did not reopen for', cat); break }
+  const picked = f.checkedInSheet(cat)
+  console.log(cat, '=>', picked.join(', ') || '(none)')
+}

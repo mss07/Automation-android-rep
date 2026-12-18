@@ -1,0 +1,143 @@
+[
+  {
+    "section": "Books by Genre",
+    "drilledInto": "Fiction",
+    "screen": [
+      "Navigate up",
+      "Fiction",
+      "Search Books",
+      "Filter",
+      "Biography, Autobiography and Memoir",
+      "Classics",
+      "Collaborative Literature",
+      "Comics",
+      "Fiction",
+      "Books",
+      "audio",
+      "The Case of the Mysterious Witches",
+      "Mallika Ravikumar",
+      "Books"
+    ],
+    "filter": true,
+    "cats": [
+      "Age Group",
+      "Languages",
+      "Audio books"
+    ],
+    "counts": [
+      "1",
+      "1"
+    ],
+    "picks": {
+      "Age Group": [
+        "8 to 11 Years"
+      ],
+      "Languages": [
+        "English"
+      ],
+      "Audio books": []
+    },
+    "status": "OK"
+  },
+  {
+    "section": "Books by Age Group",
+    "drilledInto": "3 to 8 Years ",
+    "screen": [
+      "Navigate up",
+      "Books for Age Group 3 to 8 Years ",
+      "Search Books",
+      "Filter",
+      "3 to 8 Years ",
+      "8 to 11 Years ",
+      "11 to 14 Years ",
+      "Young Adults ",
+      "Books",
+      "How the Earth was Made",
+      "Shalini Reys",
+      "Books",
+      "Why Always",
+      "Michio Mado"
+    ],
+    "filter": true,
+    "cats": [
+      "Languages",
+      "Genres",
+      "Audio books"
+    ],
+    "counts": [
+      "1",
+      "1"
+    ],
+    "picks": {
+      "Languages": [
+        "English"
+      ],
+      "Genres": [
+        "Fiction"
+      ],
+      "Audio books": []
+    },
+    "status": "OK"
+  },
+  {
+    "section": "Books by Authors",
+    "drilledInto": "Aakriti Mandhwani",
+    "screen": [
+      "Navigate up",
+      "Author",
+      "Aakriti Mandhwani",
+      "Books : ",
+      "1",
+      "Search Author Books",
+      "audio",
+      "Books",
+      "Everyday Reading:  Hindi Middlebrow and the North Indian Middle Class",
+      "Speaking Tiger"
+    ],
+    "filter": false,
+    "status": "OK_NO_FILTER"
+  },
+  {
+    "section": "Books by Publisher",
+    "drilledInto": "ACK - Amar Chitra Katha",
+    "screen": [
+      "Navigate up",
+      "Publisher",
+      "ACK - Amar Chitra Katha",
+      "Books : ",
+      "11",
+      "Search Publisher Books",
+      "audio",
+      "Books",
+      "Durgesh Nandini – A Story by Bankim Chandra Chattopadhyay",
+      "Debrani Mitra",
+      "Books",
+      "Devi Choudhurani – The Bandit Queen",
+      "Debrani Mitra",
+      "Books"
+    ],
+    "filter": false,
+    "status": "OK_NO_FILTER"
+  },
+  {
+    "section": "Learn New Language",
+    "screen": [
+      "Navigate up",
+      "Learn New Languages",
+      "Search Books(Enter at least 3 characters to guide you better)",
+      "Books",
+      "Gujarati Primer",
+      "NCERT",
+      "Books",
+      "Phom Primer",
+      "NCERT",
+      "Books",
+      "Wancho Primer",
+      "NCERT",
+      "Books",
+      "Sanskrit Primer"
+    ],
+    "filter": false,
+    "status": "OK_NO_FILTER"
+  }
+]

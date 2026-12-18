@@ -1,0 +1,128 @@
+# Case coverage
+
+Generated from test_cases.md. Total cases: 113.
+
+## Auto cases
+
+- Auto total: **87**
+- With automation code: **87**
+- Without: **0**
+
+### Covered Auto cases
+
+- TC-001 [P0] home.spec.js
+- TC-002 [P0] home.spec.js
+- TC-003 [P0] home.spec.js
+- TC-005 [P1] home.spec.js
+- TC-007 [P1] home.spec.js
+- TC-009 [P1] home.spec.js, tiers.spec.js
+- TC-009b [P2] tiers.spec.js
+- TC-010 [P0] search.spec.js
+- TC-011 [P1] search.spec.js
+- TC-012 [P1] search.spec.js
+- TC-013 [P1] search.spec.js
+- TC-014 [P1] search.spec.js
+- TC-015 [P1] search.spec.js
+- TC-016 [P1] search.spec.js
+- TC-018 [P2] search.spec.js
+- TC-020 [P0] filters.spec.js
+- TC-021 [P0] filters.spec.js
+- TC-022 [P1] filters.spec.js
+- TC-023 [P1] filters.spec.js
+- TC-024 [P1] filters.spec.js
+- TC-025 [P1] filters.spec.js
+- TC-026 [P1] filters.spec.js
+- TC-027 [P2] filters.spec.js
+- TC-028 [P1] filters.spec.js
+- TC-029 [P1] filters.spec.js
+- TC-031 [P1] filters-sections.spec.js
+- TC-032 [P1] filters-sections.spec.js
+- TC-033 [P0] catalogue.spec.js
+- TC-034 [P1] filters-sections.spec.js
+- TC-035 [P1] filters-sections.spec.js
+- TC-036 [P1] filters-sections.spec.js
+- TC-037 [P1] filters-sections.spec.js
+- TC-038 [P1] filters-sections.spec.js
+- TC-039 [P1] filters-sections.spec.js
+- TC-040 [P1] filters-sections.spec.js
+- TC-041 [P1] filters-sections.spec.js
+- TC-042 [P2] filters-sections.spec.js
+- TC-043 [P2] filters-sections.spec.js
+- TC-050 [P1] catalogue.spec.js
+- TC-051 [P1] catalogue.spec.js
+- TC-053 [P1] catalogue.spec.js
+- TC-054 [P1] catalogue.spec.js
+- TC-057 [P1] catalogue.spec.js
+- TC-070 [P1] catalogue.spec.js
+- TC-071 [P1] catalogue.spec.js
+- TC-072 [P1] catalogue.spec.js
+- TC-073 [P1] catalogue.spec.js
+- TC-074 [P2] catalogue.spec.js
+- TC-077 [P1] catalogue.spec.js
+- TC-080 [P1] catalogue.spec.js
+- TC-081 [P1] catalogue.spec.js
+- TC-082 [P2] catalogue.spec.js
+- TC-083 [P1] catalogue.spec.js
+- TC-084 [P2] catalogue.spec.js
+- TC-085 [P1] catalogue.spec.js
+- TC-090 [P0] catalogue.spec.js
+- TC-091 [P2] catalogue.spec.js
+- TC-092 [P1] catalogue.spec.js
+- TC-093 [P2] catalogue.spec.js
+- TC-100 [P1] library.spec.js
+- TC-101 [P2] library.spec.js
+- TC-103 [P1] library.spec.js
+- TC-110 [P1] library.spec.js
+- TC-112 [P1] library.spec.js
+- TC-113 [P2] library.spec.js
+- TC-120 [P1] account.spec.js
+- TC-121 [P2] account.spec.js
+- TC-130 [P1] account.spec.js
+- TC-131 [P1] account.spec.js
+- TC-132 [P1] account.spec.js
+- TC-134 [P0] account.spec.js
+- TC-135 [P1] account.spec.js
+- TC-136 [P1] account.spec.js
+- TC-137 [P1] account.spec.js
+- TC-138 [P2] account.spec.js
+- TC-139 [P1] tiers.spec.js
+- TC-140 [P2] account.spec.js
+- TC-150 [P1] account.spec.js
+- TC-151 [P2] account.spec.js
+- TC-160 [P1] player.spec.js
+- TC-161 [P1] player.spec.js
+- TC-162 [P2] player.spec.js
+- TC-163 [P1] player.spec.js
+- TC-170 [P1] home.spec.js
+- TC-181 [P2] filters-sections.spec.js
+- TC-182 [P2] filters-sections.spec.js
+- TC-183 [P1] home.spec.js
+
+## Non-Auto cases (not expected in the suite)
+
+- TC-004 [Hybrid] Sections render at least 10 items where the catalogue allows
+- TC-006 [Manual] Exam Warriors shelf is hidden below 8 Years
+- TC-008 [Manual] ReadSmart and Rhymes Corner are hidden at 11-14 Years and Young Adults
+- TC-017 [Manual] Global search with whitespace-only / padded input
+- TC-030 [Manual] Animated filter returns only animated books
+- TC-052 [Manual] Newly Added Books only covers the last 90 days
+- TC-055 [Hybrid] Genre tile counts and results respect language + age
+- TC-056 [Hybrid] Books by Age Group lists all tiers and applies only the language filter
+- TC-058 [Manual] Exam Warriors books are Self-Help and 8+ only
+- TC-059 [Hybrid] Learn New Language applies no age or language filtering
+- TC-060 [Manual] Popular Books pool is 100 and refreshed monthly
+- TC-061 [Hybrid] ReadSmart and Rhymes apply only the language filter internally
+- TC-094 [Manual] Grid titles are not truncated
+- TC-095 [Manual] Share Book opens a share chooser
+- TC-096 [Manual] Save Book adds the title to Meri Pustake
+- TC-097 [Manual] Download Now downloads the book
+- TC-098 [Hybrid] A card that cannot expose metadata fails gracefully
+- TC-102 [Manual] Deleting a saved book asks for confirmation
+- TC-111 [Manual] Snapshots loading state recovers on a slow network
+- TC-122 [Manual] Empty rewards state is explicit
+- TC-133 [Manual] Update with unchanged values saves successfully
+- TC-152 [Manual] Share App and Rate Us leave the app cleanly
+- TC-171 [Manual] Loading overlays never block the user
+- TC-172 [Manual] Offline handling and recovery
+- TC-180 [Hybrid] Interactive elements have meaningful accessibility labels
+- TC-184 [Hybrid] Section titles and counts are served dynamically

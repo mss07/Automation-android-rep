@@ -1,0 +1,30 @@
+{
+  "restore": "8 to 11 Years",
+  "all": ["3 to 8 Years", "8 to 11 Years", "11 to 14 Years", "Young Adults"],
+  "expectations": {
+    "3 to 8 Years": {
+      "readSmart": true,
+      "rhymes": true,
+      "examWarriors": false,
+      "poetry": "Poems / Poetry collection"
+    },
+    "8 to 11 Years": {
+      "readSmart": true,
+      "rhymes": true,
+      "examWarriors": true,
+      "poetry": "कविताएँ"
+    },
+    "11 to 14 Years": {
+      "readSmart": false,
+      "rhymes": false,
+      "examWarriors": true,
+      "poetry": "Poems / Poetry collection"
+    },
+    "Young Adults": {
+      "readSmart": false,
+      "rhymes": false,
+      "examWarriors": true,
+      "poetry": "Poems / Poetry collection"
+    }
+  }
+}

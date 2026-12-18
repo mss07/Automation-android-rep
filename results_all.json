@@ -1,0 +1,78 @@
+[
+  {
+    "section": "Books by Language",
+    "viewAllFound": true,
+    "tiles": 21,
+    "drilledInto": "English",
+    "screenTexts": [
+      "Navigate up",
+      "English",
+      "Search Books",
+      "Filter",
+      "Assamese",
+      "Bengali",
+      "Bhojpuri",
+      "Bilingual",
+      "Bodo",
+      "Dogri",
+      "English",
+      "Books"
+    ],
+    "filter": true,
+    "cats": [
+      "Age Group",
+      "Genres",
+      "Audio books"
+    ],
+    "counts": [
+      "1",
+      "1"
+    ],
+    "picks": {
+      "Age Group": [
+        "8 to 11 Years"
+      ],
+      "Genres": [
+        "Fiction"
+      ],
+      "Audio books": []
+    }
+  },
+  {
+    "section": "Newly Added Books",
+    "viewAllFound": true,
+    "status": "ERROR",
+    "error": "waitForText timeout: Navigate up"
+  },
+  {
+    "section": "Books by Genre",
+    "viewAllFound": true,
+    "status": "ERROR",
+    "error": "waitForText timeout: Navigate up"
+  },
+  {
+    "section": "Books by Age Group",
+    "status": "ERROR",
+    "error": "waitForText timeout: Popular Books"
+  },
+  {
+    "section": "Books by Authors",
+    "status": "ERROR",
+    "error": "waitForText timeout: Popular Books"
+  },
+  {
+    "section": "Books by Publisher",
+    "status": "ERROR",
+    "error": "waitForText timeout: Popular Books"
+  },
+  {
+    "section": "Kavitaye",
+    "status": "ERROR",
+    "error": "waitForText timeout: Popular Books"
+  },
+  {
+    "section": "Exam Warriors",
+    "status": "ERROR",
+    "error": "waitForText timeout: Popular Books"
+  }
+]

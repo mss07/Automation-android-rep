@@ -1,0 +1,24 @@
+{
+  "profile": {
+    "name": "Meharpreet Singh",
+    "ageGroup": "8 to 11 Years",
+    "languages": ["English", "Assamese", "Bodo", "Dogri", "Gujarati", "Kannada"]
+  },
+  "shelves": {
+    "required": [
+      "Popular Books",
+      "Books by Language",
+      "Newly Added",
+      "Books by Genre",
+      "Books by Age Group",
+      "ReadSmart",
+      "Books by Authors",
+      "Exam Warriors",
+      "Rhymes Corner",
+      "Books by Publisher",
+      "Learn"
+    ],
+    "noFilterLandings": ["Books by Language", "Books by Genre", "Books by Age Group"],
+    "noFilterListing": "Learn"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "global": {
+    "valid": "the",
+    "expectedSampleTitle": "the"
+  },
+  "invalid": ["ab", "", "   ", "@#$%"],
+  "noResults": "zzqqxxwwvv"
+}

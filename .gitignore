@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+mobile-tests/node_modules/
+
+# Test artefacts (regenerated on every run; hundreds of MB)
+mobile-tests/reports/
+mobile-tests/logs/
+mobile-tests/.session/
+mobile-tests/spec-results.txt
+mobile-tests/probe-*.txt
+mobile-tests/probe-*.xml
+mobile-tests/*.txt
+!mobile-tests/CASE_COVERAGE.md
+!mobile-tests/README.md
+
+# Logs
+*.log
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+
+# NOTE: screenshots/ is intentionally tracked - it is the evidence the two
+# verification reports (age_tier_report.md, exploration_report.md) point at.
