@@ -1,34 +1,35 @@
-## 1. Default filters
+# **Product Specification: App Filtering & Section Visibility Rules**
 
-"Default filters" are the choices already present in the user's **Profile** (age group, language(s), genres).
-When a section has defaults, opening its **View All** shows the matching filter sheet with those profile
-values already selected, and the data is pre-filtered to them.
+Functional specifications for catalog section visibility, profile default filters, listing filter fields, and data rules across age groups and categories.
 
-| Section | Default filter applied |
-|---|---|
+# **1\. Default Filters**
+
+"Default filters" are the user's explicit profile choices (age group & language(s)). When a section has defaults enabled, tapping View All opens the filter sheet with those profile values pre-selected, and the content is pre-filtered accordingly.
+
+| Section | Default Filter Applied |
+| :---- | :---- |
 | Popular Books | Yes |
 | Newly Added Books | Yes |
 | Exam Warriors | Yes |
-| Books by Authors (book listing of an author) | Yes **Decision** |
-| Books by Publisher (book listing of a publisher) | Yes **Decision** |
+| Books by Authors (book listing of an author) | Yes (Decision) |
+| Books by Publisher (book listing of a publisher) | Yes (Decision) |
 | Books by Language (book listing of a language) | No |
 | Books by Genre (book listing of a genre) | No |
 | Books by Age Group (book listing of an age group) | No |
 | Kavitaye | No |
 | Learn New Language | No filter sheet at all |
 | ReadSmart | No |
-| Rhymes Corner | No |
+| Rhymes Corner | language |
 | Global Search | No |
 
-**Decision:** the user confirmed that Publisher and Author book listings keep the full filter sheet **with**
-the profile defaults applied, exactly as the app currently behaves.
+**Decision Note:** The user confirmed that Publisher and Author book listings must retain the full filter sheet **with** profile defaults pre-selected, matching existing application behavior.
 
----
+# **2\. Section Visibility by Age Group**
 
-## 2. Section visibility by age group
+Controls which catalog sections are visible on the home dashboard based on the active user profile's age tier.
 
 | Section | 3–8 Years | 8–11 Years | 11–14 Years | Young Adults |
-|---|---|---|---|---|
+| :---- | :---- | :---- | :---- | :---- |
 | Popular Books | Yes | Yes | Yes | Yes |
 | Books by Language | Yes | Yes | Yes | Yes |
 | Newly Added Books | Yes | Yes | Yes | Yes |
@@ -38,102 +39,67 @@ the profile defaults applied, exactly as the app currently behaves.
 | Books by Publisher | Yes | Yes | Yes | Yes |
 | Learn New Language | Yes | Yes | Yes | Yes |
 | Kavitaye | Yes | Yes | Yes | Yes |
-| Exam Warriors | No | No | Yes | Yes |
+| Exam Warriors | No | yes | Yes | Yes |
 | ReadSmart | Yes | Yes | No | No |
 | Rhymes Corner | Yes | Yes | No | No |
 
-**Decision:** Kavitaye is visible to **all** age groups (current app behaviour), overriding the older Excel
-rule that limited it to 3–8 / 8–11.
+**Decision Notes:**
 
-Global Search is reachable for every user regardless of age group.
+* **Kavitaye:** Visible to **all** age groups (aligns with current app behavior), overriding legacy rules that limited it to 3–8 / 8–11.  
+* **Global Search:** Accessible to all users regardless of age group tier.
 
----
+# **3\. Filter Sheet Fields per Listing**
 
-## 3. Filter sheet fields per listing
+Defines which filter fields appear inside the filter sheet when viewing full listings.
 
-Legend: Y = category present, – = category absent. "Defaults" = profile values preselected.
+*Legend: Y \= Category present, – \= Category absent, Defaults \= Profile values pre-selected.*
 
-| Listing opened from | Age Group | Languages | Genres | Audio books | Animation | Defaults |
-|---|---|---|---|---|---|---|
-| Popular Books → View All | Y | Y | Y | Y | – | Profile age + language |
-| Newly Added Books → View All | Y | Y | Y | Y | – | Profile age + language |
-| Books by Language → open a language | Y | – | Y | Y | – | None |
-| Books by Genre → open a genre | Y | Y | – | Y | – | None |
-| Books by Age Group → open an age group | – | Y | Y | Y | – | None |
-| Books by Authors → open an author | Y | Y | Y | Y | – | Profile age + language |
-| Books by Publisher → open a publisher | Y | Y | Y | Y | – | Profile age + language |
-| Kavitaye → View All | – | Y | – | – | – | None |
-| Exam Warriors → View All | – | Y | – | – | Y | Profile language |
-| Learn New Language → View All | – | – | – | – | – | No filter sheet |
-| ReadSmart → View All | Y | Y | – | Y | Y | None |
-| Rhymes Corner → View All | Y | Y | – | Y | – | None |
-| Global Search results | Y | Y | Y | Y | Y | None |
+| Listing Opened From | Age Group | Languages | Genres | Book Type (Audio \+ Animation Filters) | Defaults |
+| :---- | :---- | :---- | :---- | :---- | :---- |
+| Popular Books → View All | Y | Y | Y | Y | Profile age \+ language |
+| Newly Added Books → View All | Y | Y | Y | Y | Profile age \+ language |
+| Books by Language → Open a language | Y | \- | Y | Y | None |
+| Books by Genre → Open a genre | Y | Y | \- | Y | None |
+| Books by Age Group → Open an age group | \- | Y | Y | Y | None |
+| Books by Authors → Open an author | Y | Y | Y | Y | Profile age \+ language |
+| Books by Publisher → Open a publisher | Y | Y | Y | Y | Profile age \+ language |
+| Kavitaye → View All | \- | Y | Kavitayein only (fixed) | \- | None |
+| Exam Warriors → View All | 8+ age groups(fixed) | Y | Self help only(fixed) | \- | Profile language |
+| Learn New Language → View All | \- | \- | \- | \- | None |
+| ReadSmart → View All | 3-11 age group(fixed) | Y | \- | Y | None |
+| Rhymes Corner → View All | 3-8 fixed | Y | rhymes | Y | language |
+| Global Search Results | Y | Y | Y | Y | None |
 
-Rules behind the table:
+## **Field Logic Rules**
 
-- **Books by Language:** the language is fixed by the tile, so no Languages filter; all other filters remain.
-- **Books by Genre:** the genre is fixed, so no Genres filter.
-- **Books by Age Group:** the age group is fixed, so no Age Group filter.
-- **Kavitaye:** **Language only**, and the sheet must list **only the languages present in the Kavitaye
-  section**, not all app languages.
-- **Exam Warriors:** **Language only** (same behaviour as Kavitaye — only languages present in the section,
-  profile language preselected) plus the Animation filter. Age is fixed by section visibility.
-- **ReadSmart / Rhymes Corner:** "all filters except Genres" for Rhymes; ReadSmart is the same list plus Animation.
-- **Learn New Language:** must expose **no filter control at all**.
-- **Global Search:** all four standard filters plus Animation, with **nothing preselected**.
-- **Animation:** required to appear in the sheet **now** for ReadSmart, Exam Warriors and Global Search
-  (see Known gaps — currently absent).
+* **Books by Language:** Hide Languages filter; retain all other options.  
+* **Books by Genre:** hide Genres filter.  
+* **Books by Age Group:** hide Age Group filter.  
+* **Kavitaye:** The sheet shows **Languages** and a **Genres** category with the single fixed option **Kavitayein** (no other genre is offered). **Age Group** and **Book Type** are absent. The Languages dropdown lists **only languages present within the Kavitaye catalog**, not all application languages. Filtering logic is based on the **selected language filter only** (no age or genre filtering); defaults = None.
+* **Exam Warriors:** The sheet shows **Languages** (scoped to section content, **profile language** preselected), **Age Group** as a fixed section-range facet, and **Genres** with the single fixed option **Self help**; **Book Type (Audio + Animation) is absent**. Filtering applies only the 8+ age condition and selected language; genre filtering is not applied (§4).
+* **ReadSmart:** The sheet shows **Age Group** as a fixed section-range facet, **Languages** and **Book Type**; **Genres** is absent; defaults = None. Filtering follows §4 (no internal age filtering; selected language filter only).
+* **Rhymes Corner:** The sheet shows **Age Group** as a fixed section-range facet, **Languages** with the **language-only default** (profile language(s) preselected), **Genres** with the single fixed option **rhymes**, and **Book Type**; defaults = language. Filtering follows §4 (no internal age filtering; selected language filter only).
+* **Fixed age-group facets:** A fixed age range in the Age Group column means the **Age Group category is present** in the sheet but offers **only the profile age tiers allowed by that section**: Exam Warriors → 8 to 11 Years, 11 to 14 Years, Young Adults; ReadSmart → 3 to 8 Years, 8 to 11 Years; Rhymes Corner → 3 to 8 Years only. These facets do not change the §4 data rules.
+* **Global Search:** Expose all standard filters plus Book Type with **no pre-selected defaults**.
 
----
+# **4\. Data Rules per Section**
 
-## 4. Data rules per section
+Underlying filtering queries applied to catalog queries unless overridden by user interactions.
 
-Filtering uses the user's **selected language(s)** and **age group** unless stated otherwise.
+| Section | Data Rule |
+| :---- | :---- |
+| Popular Books | Filter by user language \+ age group. Curated pool of 100 books, randomized and refreshed monthly. |
+| Newly Added Books | Filter by user language \+ age group. Strictly chronological order by date added; no randomization. upto 90 days |
+| Books by Language | List every supported language (including non-selected ones). Apply only age-group filter to language counts. Opening a language loads items matching user’s age group. |
+| Books by Genre | Genre tile item counts and list results must both respect user language \+ age group. |
+| Books by Age Group | Display all age groups. Apply only user’s language filter; disable age-based filtering. |
+| Books by Authors | Content under an author is filtered by user language \+ age group. |
+| Books by Publisher | Content under a publisher is filtered by user language \+ age group. |
+| Kavitaye | **No age-group filtering. Apply only selected language filter. Minimum 10 items.** |
+| Exam Warriors | Apply only 8+ age condition (8–11 / 11–14 / Young Adults) and selected language. Genre filtering must not be applied. Book genre defaulted to Self-Help. |
+| Learn New Language | **No age or language filtering applied.** |
+| ReadSmart | Visible only to 3–8 / 8–11 tiers. No internal age filtering; apply selected language filter only. |
+| Rhymes Corner | Visible only to 3–8 / 8–11 tiers. No internal age filtering; apply selected language filter only. |
+| Global Search | Search full catalog across all languages and age tiers. Requires minimum 3 characters to execute query. |
+| Catalog Threshold | All sections must render at least 10 items wherever catalog density permits. |
 
-| Section | Data rule |
-|---|---|
-| Popular Books | Filter by user language + age group. Pool of 100 books, randomised and refreshed monthly. |
-| Newly Added Books | Filter by user language + age group. Strictly chronological by addition date; no randomisation. |
-| Books by Language | List **every** language, including ones the user did not select. Apply **only** the age-group filter to the language counts. Opening a language shows that language's books at the user's age group. |
-| Books by Genre | Genre tile counts and the books inside a genre must both respect the user's language + age group. |
-| Books by Age Group | List all age groups. Apply **only** the user's language filter; no age-based filtering. |
-| Books by Authors | Books under an author are filtered by the user's language + age group. |
-| Books by Publisher | Books under a publisher are filtered by the user's language + age group. |
-| Kavitaye | **No** age-group filtering. Apply **only** the selected language filter. At least 10 items. |
-| Exam Warriors | Apply **only** the 8+ (8-11 /11–14 / Young Adults) age condition and the selected language. The genre filter must **not** be applied. Genre of the book is Self-Help. |
-| Learn New Language | **No** age or language filtering. |
-| ReadSmart | Visible only to 3–8 / 8–11. **No** age filtering inside; only the selected language filter. |
-| Rhymes Corner | Visible only to 3–8 / 8–11. **No** age filtering inside; only the selected language filter. |
-| Global Search | Search all books regardless of the user's language and age filters. At least 3 characters required to trigger search. |
-| Every section | Show at least 10 books where the catalogue has them. |
-
-Other catalogue rules carried from the test cases:
-
-- An Exam Warriors book must **not** appear in Newly Added Books.
-- Exam Warriors books belong to genre **Self-Help**.
-
----
-
-## 5. Known gaps in the current app (against this requirement)
-
-Verified on the profile above, 2026-12-04:
-
-
-2. **Kavitaye filter sheet is wrong.** It currently shows Age Group, Languages, Genres and Audio books with the
-   profile age + language preselected. It must show **Language only**, with **no defaults** and only the
-   languages present in the Kavitaye section.
-3. **Animation filter missing** in ReadSmart, Exam Warriors and Global Search sheets.
-4. **Learn New Language has a filter.** It currently shows a filter icon whose sheet has Age Group + Languages
-   selected. It must have **no filter control**.
-
-
-Correctly working today (matches this document): Popular Books and Newly Added Books default to profile
-age + language; Books by Language / Genre / Age Group exclude the fixed category; Authors and Publisher book
-listings apply profile defaults; Global Search returns all languages (Tamil, Hindi, etc.) regardless of profile.
-
----
-
-## 6. Not developed yet
-
-
-- **Animation** filter for ReadSmart, Exam Warriors and Global Search — to be added to the sheet now.

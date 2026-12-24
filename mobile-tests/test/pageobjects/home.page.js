@@ -99,32 +99,35 @@ class HomePage extends BasePage {
      * listing/detail screens (which have no nav bar), and relaunch as a last
      * resort so a failed test can never strand the next one.
      */
-    async goHome () {
-        for (let i = 0; i < 2; i++) {
+    async goHome (maxBacks = 8) {
+        const BottomNav = require('./components/bottom-nav')
+        const config = require('../config')
+
+        for (let i = 0; i < maxBacks; i++) {
             await clearBlockingOverlays()
             if (await this.isHome()) return true
 
-            const BottomNav = require('./components/bottom-nav')
+            // From a main tab the nav bar is the reliable route.
             if (await BottomNav.home.isExisting()) {
                 await BottomNav.open('Home')
+                await browser.pause(1000)
                 if (await this.isHome()) return true
-                continue
             }
 
-            // No nav bar: we are on a listing/detail screen, so back out.
-            for (let b = 0; b < 4; b++) {
-                if (await this.isHome()) return true
-                await browser.back().catch(() => {})
-                await browser.pause(1200)
-                if (await BottomNav.home.isExisting()) break
-            }
+            // Otherwise we are on a listing/detail screen with no nav bar.
+            await browser.back().catch(() => {})
+            await browser.pause(1000)
         }
 
-        // Still not Home: relaunch rather than leaving a stuck screen.
-        const config = require('../config')
+        // Last resort: relaunch. activateApp takes ONLY the package id - passing an
+        // activity here previously meant the app was never brought back.
         await browser.terminateApp(config.app.package).catch(() => {})
-        await browser.activateApp(config.app.package, config.app.activity).catch(() => {})
-        await browser.pause(3000)
+        await browser.activateApp(config.app.package).catch(() => {})
+        await browser.pause(4000)
+        await clearBlockingOverlays()
+
+        // The language pop-up hides Home's search bar, so clear once more.
+        if (await this.isHome()) return true
         await clearBlockingOverlays()
         return this.isHome()
     }

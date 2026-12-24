@@ -10,9 +10,15 @@ const HomePage = require('../pageobjects/home.page')
 
 /** Open a section listing, then its filter sheet. Asserts it really opened. */
 async function openFilter (shelf = 'Popular Books') {
-    await HomePage.goHome()
+    const atHome = await HomePage.goHome()
     const opened = await HomePage.openShelf(shelf)
-    if (!opened) throw new Error(`Could not open the "${shelf}" listing`)
+    if (!opened) {
+        // Log where we actually are: "could not open" is otherwise undiagnosable.
+        const src = await driver.getPageSource().catch(() => '')
+        const markers = ['search_bar', 'toolbar', 'navigation_home', 'img_filter', 'bookname']
+            .filter((id) => src.includes(`:id/${id}`))
+        throw new Error(`Could not open the "${shelf}" listing (atHome=${atHome}, visible=${markers.join(',')})`)
+    }
     await FilterSheet.open()
     return FilterSheet
 }
